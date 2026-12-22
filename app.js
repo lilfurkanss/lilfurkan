@@ -109,7 +109,7 @@ async function mfa() {
     const r = await sb.auth.mfa.enroll({ factorType: 'totp' });
     if (r.error) return panel(el('p', { textContent: r.error.message }));
     id = r.data.id;
-    kids.push(el('p', { textContent: 'Bu QR kodu doğrulama uygulamanla okut:' }), el('img', { src: r.data.totp.qr_code, width: 200, alt: 'QR kod' }));
+    kids.push(el('p', { textContent: 'QR kodu uygulamadan okut veya bu anahtarı elle gir:' }), el('img', { src: r.data.totp.qr_code, width: 220, alt: 'QR kod', style: 'background:#fff;padding:16px' }), el('p', { textContent: r.data.totp.secret, style: 'word-break:break-all;user-select:all' }));
   }
   const code = input('6 haneli kod'), msg = el('p'); code.inputMode = 'numeric';
   kids.push(el('label', {}, code), el('button', { textContent: 'Doğrula', onclick: async () => {
