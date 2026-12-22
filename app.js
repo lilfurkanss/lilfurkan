@@ -93,7 +93,7 @@ async function login() {
   const u = input('Kullanıcı adı'), p = input('Şifre', 'password'), msg = el('p');
   const go = async () => {
     const { error } = await sb.auth.signInWithPassword({ email: u.value.trim().toLowerCase() + '@panel.local', password: p.value });
-    error ? msg.textContent = 'Kullanıcı adı veya şifre hatalı.' : mfa();
+    error ? msg.textContent = error.message + ' | ' + u.value.trim().toLowerCase() + '@panel.local' : mfa();
   };
   p.onkeydown = e => { if (e.key === 'Enter') go(); };
   panel(el('h2', { textContent: 'Giriş' }), el('label', {}, u), el('label', {}, p), el('button', { textContent: 'Giriş yap', onclick: go }), msg);
