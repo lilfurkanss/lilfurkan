@@ -95,7 +95,7 @@ async function login() {
     const { error } = await sb.auth.signInWithPassword({ email: u.value.trim().toLowerCase() + '@panel.local', password: p.value });
     error ? msg.textContent = 'Kullanıcı adı veya şifre hatalı.' : mfa();
   };
-  p.onkeydown = e => e.key === 'Enter' && go();
+  p.onkeydown = e => { if (e.key === 'Enter') go(); };
   panel(el('h2', { textContent: 'Giriş' }), el('label', {}, u), el('label', {}, p), el('button', { textContent: 'Giriş yap', onclick: go }), msg);
 }
 async function mfa() {
